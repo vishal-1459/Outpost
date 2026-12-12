@@ -6,6 +6,7 @@ import { Toaster } from "sonner";
 import AppShell from "@/components/AppShell";
 import { ClerkProvider } from "@clerk/nextjs";
 import { dark } from "@clerk/ui/themes";
+import { UpgradeDialogeProvider } from "@/components/UpgradeDialoge";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,7 +32,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <ClerkProvider
     appearance={{
       theme : dark , 
-      variables : {colorPrimary : "oklch(0.74 0.16 55"}
+      variables : {colorPrimary: "#f5913d", // hex equivalent of oklch(0.74 0.16 55)
+          colorPrimaryForeground: "#000000",}
     }}
     >
     <html
@@ -42,9 +44,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <TooltipProvider>
+          <UpgradeDialogeProvider>
         <AppShell>
         {children}
         </AppShell>
+        </UpgradeDialogeProvider>
         </TooltipProvider>
         <Toaster richColors />
         </body>

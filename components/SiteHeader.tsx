@@ -2,8 +2,9 @@ import  Link from 'next/link'
 import React from 'react'
 import Image from 'next/image';
 import { Button } from './ui/button';
-import { Show, SignInButton, SignUpButton, useAuth, UserButton } from '@clerk/nextjs';
+import { OrganizationSwitcher, Show, SignInButton, SignUpButton, useAuth, UserButton } from '@clerk/nextjs';
 import { usePathname } from 'next/navigation';
+import PlanButton from './PlanButton';
 
 const SiteHeader = () => {
 
@@ -61,12 +62,18 @@ const SiteHeader = () => {
     </SignUpButton>
    </Show>
    <Show when="signed-in">
-    {IsLandingPage && (
+    <OrganizationSwitcher 
+      afterCreateOrganizationUrl= "/dashboard"
+      afterSelectOrganizationUrl="/dashboard"
+      />
+    {IsLandingPage ? (
       <Button asChild size = "sm">
         <Link href="/dashboard">
         Dashbord</Link>
       </Button>
-    )}
+     ): (
+      <PlanButton/>
+     )}
    </Show>
 
    <UserButton/>
