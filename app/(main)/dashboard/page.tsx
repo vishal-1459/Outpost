@@ -1,4 +1,5 @@
 import { checkUser } from '@/actions/check-user'
+
 import { Button } from '@/components/ui/button';
 import { prisma } from '@/lib/prisma';
 import { getWorkspaceScope } from '@/lib/workspace-scope';

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata , Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { TooltipProvider } from "radix-ui/tooltip";
@@ -26,6 +26,11 @@ export const metadata: Metadata = {
   title: "Outpost",
   description: "An Ai agent that writes alongside you and your team , live ",
 };
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  interactiveWidget: "resizes-content",
+};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -40,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased
      ${bricolage.variable}`}
+     
      
     >
       <body className="min-h-full flex flex-col">

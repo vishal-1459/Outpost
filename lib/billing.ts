@@ -1,6 +1,7 @@
 import { clerkClient } from "@clerk/nextjs/server";
 import { prisma } from "./prisma";
 import { FREE_MONTHLY_PROMPTS } from "./plan-limits";
+import { string } from "zod";
 
 const PROMPT_FEATURES = [
   { feature: "agent_prompts_1000", perMember: 1000 },
@@ -66,7 +67,40 @@ export async function  getEntitlements(ownerId:string){
         isPaid : !!paid , 
         promptLimit , 
         unlimitedWorkspaces : features.has("unlimited_workspaces") , 
-        publicSharing : features.has("public_sharing") , 
-        pdfExports: features.has("pdf_exports") , 
+        publicSharing : true , 
+        pdfExports: true , 
     }; 
+}
+
+
+function startOfMonthUtc () {
+  const now = new Date() ;
+
+  return new Date(Date.UTC(now.getFullYear() , now.getUTCMonth())) ; 
+
+
+
+}
+
+
+export async function getPromptUsage(ownerId :string) {
+
+  const [{promptLimit , isPaid } , used] = await Promise.all([
+    getEntitlements(ownerId) , 
+    prisma.agentPrompt.count({
+      where: {ownerId, createdAt: {gte : startOfMonthUtc()}} , 
+    }) , 
+  ])
+
+  return {used , limit : promptLimit , isPaid}
+}
+
+
+export async function recordPrompt (
+  ownerId : string , 
+  userId :  string ,
+  workspaceId : string ,  
+
+) {
+  await prisma.agentPrompt.create({data : {ownerId, userId , workspaceId}})
 }

@@ -33,8 +33,7 @@ export const LANDING_COPY = {
       href: "#how-it-works",
     },
     video: {
-      webm: "/videos/hero.webm",
-      mp4: "/videos/hero.mp4",
+      mp4: "/videos/hero.mp4?v=2",
       poster: "/videos/hero-poster.jpg",
       ariaLabel:
         "Outpost workspace demo showing an AI agent drawing architecture diagrams and entity tables live alongside a team",
