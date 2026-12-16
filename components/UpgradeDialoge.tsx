@@ -37,7 +37,12 @@ export const UpgradeDialogeProvider = ({children} : {children : ReactNode}) =>
     <UpgradeDialogeContext.Provider
     value={(next) => setreason(next ?? DEFAULT_REASON)}>
         {children}
-        <Dialog>
+        <Dialog
+          open={reason !== null}
+          onOpenChange={(open) => {
+            if (!open) close();
+          }}
+        >
                 
                     <DialogContent className='max-h-[90dvh] overflow-y-auto sm:max-w-5xl'>
                         <DialogHeader className='items-center text-center'>

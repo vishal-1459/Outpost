@@ -2,6 +2,7 @@
 
 import { createWorkspace } from "@/actions/workspace";
 import { Button } from "@/components/ui/button";
+import { useUpgradeDialog } from "@/components/UpgradeDialoge";
 import { useFetch } from "@/hooks/use-fetch";
 import { UPGRADE_REASONS } from "@/lib/plan-limits";
 import { submitOnEnter } from "@/lib/utils";
@@ -35,6 +36,7 @@ export function DashboardPrompt(){
     const [prompt ,setPrompt] = useState(""); 
     const router = useRouter(); 
     const {fn:createWorkspaceFn , loading} = useFetch(createWorkspace) ; 
+    const openUpgrade = useUpgradeDialog();
     const busy = loading ?? false ; 
 
     const handleSubmit = async () => {
